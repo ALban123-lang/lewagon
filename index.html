@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Rugby Identity Quiz</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Roboto:300,400,500,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/style.css">  
+</head>
+<body>
+
+  <div class="banner">
+    <div class="banner-content">
+      <h1>Find your rugby identity</h1>
+      <p>Discover which rugby team matches your playing style.</p>
+      <a href="#typeform-quiz" class="btn-green">Start the quiz</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="cards-grid">
+      <a href="#" class="card-link">
+        <div class="card-wagon">
+          <img src="images/allblacks.jpg">
+          <div class="card-wagon-infos"><h2>All Blacks</h2></div>
+        </div>
+      </a>
+
+      <a href="#" class="card-link">
+        <div class="card-wagon">
+          <img src="images/france.jpg">
+          <div class="card-wagon-infos"><h2>France</h2></div>
+        </div>
+      </a>
+
+      <a href="#" class="card-link">
+        <div class="card-wagon">
+          <img src="images/southafrica.jpg">
+          <div class="card-wagon-infos"><h2>South Africa</h2></div>
+        </div>
+      </a>
+
+      <a href="#" class="card-link">
+        <div class="card-wagon">
+          <img src="images/england.jpg">
+          <div class="card-wagon-infos"><h2>England</h2></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="tf-layout-split" id="typeform-quiz">
+
+      <div class="typeform-container-black">
+
+        <!-- STEP 0 -->
+        <div class="tf-step active" id="step-0">
+          <div class="tf-number">1)</div>
+          <div class="tf-content">
+            <label class="tf-question">Enter your email address</label>
+            <input type="email" class="tf-input-dark" id="tf-email" placeholder="your@email.com">
+            <button class="btn-green" onclick="nextStep(0)">Continue</button>
+          </div>
+        </div>
+
+        <!-- QUESTION 1 -->
+        <div class="tf-step" id="step-1">
+          <div class="tf-number">2)</div>
+          <div class="tf-content">
+            <p class="tf-question">What is your favorite playing style?</p>
+            <div class="tf-choices">
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q1','AB',1)">A - Fast attacking rugby</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q1','SA',1)">B - Physical domination</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q1','EN',1)">C - Tactical play</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q1','FR',1)">D - Creative rugby</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="tf-step" id="step-2">
+          <div class="tf-number">3)</div>
+          <div class="tf-content">
+            <p class="tf-question">What is your strength?</p>
+            <div class="tf-choices">
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q2','AB',2)">A - Speed</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q2','SA',2)">B - Strength</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q2','EN',2)">C - Intelligence</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q2','FR',2)">D - Versatility</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div class="tf-step" id="step-3">
+          <div class="tf-number">4)</div>
+          <div class="tf-content">
+            <p class="tf-question">How do you handle pressure?</p>
+            <div class="tf-choices">
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q3','AB',3)">A - Attack</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q3','SA',3)">B - Stay solid</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q3','EN',3)">C - Control game</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q3','FR',3)">D - Adapt</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div class="tf-step" id="step-4">
+          <div class="tf-number">5)</div>
+          <div class="tf-content">
+            <p class="tf-question">What motivates you?</p>
+            <div class="tf-choices">
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q4','AB',4)">A - Flair</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q4','SA',4)">B - Power</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q4','EN',4)">C - Winning</div>
+              <div class="tf-choice-dark" onclick="selectAndNext(this,'q4','FR',4)">D - Show</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="tf-step" id="step-result">
+          <div class="tf-content" style="text-align:center;">
+            <div id="tf-result-text"></div>
+            <button class="btn-green" onclick="resetQuiz()">Restart</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tf-split-image">
+        <img id="quiz-img" src="images/default-rugby.jpg">
+      </div>
+
+    </div>
+  </div>
+
+<script>
+let quizData = { q1:null,q2:null,q3:null,q4:null };
+
+function nextStep(i){
+ document.getElementById('step-'+i).classList.remove('active');
+ document.getElementById('step-'+(i+1)).classList.add('active');
+}
+
+function selectAndNext(el,q,val,i){
+ document.querySelectorAll('.tf-choice-dark').forEach(c=>c.classList.remove('active'));
+ el.classList.add('active');
+ quizData[q]=val;
+
+ setTimeout(()=>{
+   if(i===4){calculateResult();}
+   else{nextStep(i);}
+ },300);
+}
+
+function calculateResult(){
+ let scores={AB:0,FR:0,SA:0,EN:0};
+ Object.values(quizData).forEach(v=>scores[v]++);
+
+ let max=Math.max(...Object.values(scores));
+ let text="",img="";
+
+ if(scores.AB===max){
+  text="⚡ All Blacks: speed and domination";
+  img="images/result-allblacks.jpg";
+ }
+ else if(scores.FR===max){
+  text="🔥 France: flair and creativity";
+  img="images/result-france.jpg";
+ }
+ else if(scores.SA===max){
+  text="💪 South Africa: power and discipline";
+  img="images/result-sa.jpg";
+ }
+ else{
+  text="🏰 England: tactical mastery";
+  img="images/result-england.jpg";
+ }
+
+ document.getElementById('step-4').classList.remove('active');
+ document.getElementById('step-result').classList.add('active');
+ document.getElementById('tf-result-text').innerText=text;
+ document.getElementById('quiz-img').src=img;
+}
+
+function resetQuiz(){
+ location.reload();
+}
+</script>
+
+</body>
+</html>
